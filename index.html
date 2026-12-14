@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kas RT 03</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#141816">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2421;--mute:#68716c;--line:#e3e1da;--in:#1b7f4c;--out:#c2412d;--acc:#1f5f4a;--accink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141816;--card:#1d2321;--ink:#eceee9;--mute:#98a39c;--line:#2e3633;--in:#52c98a;--out:#ee7d69;--acc:#52c98a;--accink:#0f1a14}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(90px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header{padding:20px 0 8px}
+h1{font-size:22px;margin:0}
+.sub{color:var(--mute);font-size:14px}
+.hrow{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.saldo{background:var(--acc);color:var(--accink);border-radius:18px;padding:20px;margin:12px 0}
+.saldo small{opacity:.8;display:block}
+.saldo b{font-size:32px;display:block;margin:2px 0 12px;letter-spacing:-.5px}
+.mm{display:flex;gap:12px}
+.mm div{flex:1;background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;font-size:14px}
+.mm strong{display:block;font-size:16px}
+.bar{display:flex;gap:8px;margin:14px 0 8px}
+.bar select{flex:1;min-width:0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+h2{font-size:15px;margin:20px 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.cats{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+.cat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cat:last-child{border:0}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tx{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center}
+.tx:last-child{border:0}
+.tx .m{flex:1;min-width:0}
+.tx .k{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.tx .d{font-size:13px;color:var(--mute)}
+.amt{font-weight:700;white-space:nowrap}
+.amt.in{color:var(--in)}.amt.out{color:var(--out)}
+.del{border:0;background:none;color:var(--mute);padding:6px;font-size:18px;cursor:pointer}
+.empty{padding:28px 16px;text-align:center;color:var(--mute)}
+.btn{border:0;border-radius:12px;padding:12px 16px;background:var(--acc);color:var(--accink);font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:4px 12px;font-size:13px;border-radius:99px}
+.fab{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.fab .in{max-width:640px;margin:0 auto;display:flex;gap:8px}
+.fab .btn{flex:1}
+dialog{border:0;border-radius:18px;padding:0;width:min(92vw,420px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+form{padding:18px;display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+label input,label select,.fld{padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;display:block}
+.seg input{display:none}
+.seg span{display:block;text-align:center;padding:11px;border-radius:10px;border:1px solid var(--line);cursor:pointer;color:var(--ink)}
+.seg input:checked+span{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.msg{font-size:14px;color:var(--out);min-height:1em}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:90vw;display:none;z-index:9}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+.rk{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 14px;cursor:pointer}
+.rk:last-child{border:0}
+.rk.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.rk.nol .rn{color:var(--mute)}
+.rk .rn{font-weight:600}
+.rk small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+.rk .rs{text-align:right;font-weight:700;white-space:nowrap}
+.rk .rs small{font-weight:400}
+.btn.danger{color:var(--out);border-color:var(--out);margin-top:12px;width:100%}
+.btn.bahaya{background:var(--out);color:#fff}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.badge.adm{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Kas RT 03</h1>
+    <div class="sub" id="status">Memuat data…</div>
+    <div class="hrow">
+      <span class="badge" id="peran">Mode Warga (hanya lihat)</span>
+      <button class="btn ghost sm" id="masuk" type="button">Masuk bendahara</button>
+    </div>
+  </header>
+
+  <div class="saldo">
+    <small>Saldo kas saat ini</small>
+    <b id="saldo">Rp 0</b>
+    <div class="mm">
+      <div>Pemasukan<strong id="tin">Rp 0</strong></div>
+      <div>Pengeluaran<strong id="tout">Rp 0</strong></div>
+    </div>
+  </div>
+
+  <div class="row" style="margin:0 0 6px">
+    <button class="btn" id="gbr" type="button">Bagikan tampilan dashboard (gambar)</button>
+  </div>
+
+  <div class="bar">
+    <select id="bulan" aria-label="Pilih bulan"></select>
+  </div>
+  <div class="sub" id="periode"></div>
+
+  <h2>Rekap per bulan (Nov 2026 – Des 2027)</h2>
+  <div class="list" id="rekap"></div>
+
+  <h2>Ringkasan kategori</h2>
+  <div class="cats" id="cats"></div>
+
+  <h2>Riwayat transaksi</h2>
+  <div class="list" id="list"><div class="empty">Memuat…</div></div>
+  <p class="note">Data kas ini transparan untuk semua warga. Hanya bendahara (dengan PIN) yang bisa menambah atau menghapus transaksi.</p>
+  <button class="btn ghost danger" id="reset" style="display:none">Reset saldo</button>
+</div>
+
+<div class="fab"><div class="in">
+  <button class="btn ghost" id="salin">Salin laporan</button>
+  <button class="btn" id="tambah">+ Transaksi</button>
+</div></div>
+
+<dialog id="dlogin">
+  <form id="flogin">
+    <b>Masuk sebagai bendahara</b>
+    <input class="fld" type="password" id="pin" placeholder="PIN bendahara" autocomplete="current-password">
+    <div class="msg" id="lerr"></div>
+    <div class="row">
+      <button type="button" class="btn ghost" id="lbatal">Batal</button>
+      <button class="btn" id="lmasuk">Masuk</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg">
+  <form id="frm">
+    <div class="seg">
+      <label><input type="radio" name="jenis" value="masuk" checked><span>Pemasukan</span></label>
+      <label><input type="radio" name="jenis" value="keluar"><span>Pengeluaran</span></label>
+    </div>
+    <div class="row">
+      <label>Tanggal<input type="date" name="tgl" required></label>
+      <label>Jumlah (Rp)<input type="text" name="jumlah" id="jml" inputmode="numeric" autocomplete="off" placeholder="mis. 10.000" required></label>
+    </div>
+    <label>Kategori
+      <select name="kat" id="kat"></select>
+    </label>
+    <label>Keterangan<input type="text" name="ket" maxlength="120" placeholder="mis. Iuran Pak Budi blok A3"></label>
+    <div class="msg" id="err"></div>
+    <div class="row">
+      <button type="button" class="btn ghost" id="batal">Batal</button>
+      <button class="btn" id="simpan">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dreset">
+  <form id="frst">
+    <b id="rjudul"></b>
+    <div id="rteks"></div>
+    <input class="fld" type="text" id="rinput" placeholder="Ketik RESET" autocomplete="off">
+    <div class="msg" id="rerr"></div>
+    <div class="row">
+      <button type="button" class="btn ghost" id="rbatal">Batal</button>
+      <button type="button" class="btn bahaya" id="rlanjut">Ya, lanjut</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var KAT={masuk:["Iuran warga","Sumbangan","Lain-lain"],keluar:["Kebersihan","Keamanan/Ronda","Listrik/Lampu jalan","Sosial","Kegiatan/Acara","Perbaikan","Lain-lain"]};
+var BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+var $=function(i){return document.getElementById(i)};
+var rp=function(n){return "Rp "+new Intl.NumberFormat("id-ID").format(n)};
+var all=[],loaded=false,pilih="semua",isAdmin=false,pin="",GW=720;
+
+/* ---------- API ---------- */
+try{pin=localStorage.getItem("kasrt_pin")||""}catch(e){}
+function api(method,path,body){
+  var h={"Content-Type":"application/json"};
+  if(pin)h["x-pin"]=pin;
+  return fetch(path,{method:method,headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){
+    return r.json().catch(function(){return {}}).then(function(j){
+      if(!r.ok){var e=new Error(j.error||"Gagal");e.status=r.status;throw e}
+      return j;
+    });
+  });
+}
+function simpanPin(p){pin=p;try{if(p)localStorage.setItem("kasrt_pin",p);else localStorage.removeItem("kasrt_pin")}catch(e){}}
+function sesiHabis(){isAdmin=false;simpanPin("");terapkanPeran();toast("Sesi bendahara berakhir, masuk lagi")}
+
+function muat(){
+  return api("GET","/api/tx").then(function(rows){
+    loaded=true;
+    all=rows.map(function(x){return {id:x.id,jenis:x.jenis,tgl:x.tgl,jumlah:x.jumlah,kat:x.kat,ket:x.ket,ts:x.ts}});
+    $("status").textContent="Transparansi keuangan warga";
+    isiBulan();render();
+  }).catch(function(){
+    $("status").textContent=loaded?"Gagal memperbarui, mencoba lagi…":"Tidak bisa memuat data. Cek koneksi internet.";
+  });
+}
+setInterval(muat,30000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)muat()});
+
+/* ---------- Peran bendahara ---------- */
+function terapkanPeran(){
+  $("tambah").style.display=isAdmin?"":"none";
+  $("reset").style.display=isAdmin?"":"none";
+  var b=$("peran");b.textContent=isAdmin?"Mode Bendahara (bisa mengedit)":"Mode Warga (hanya lihat)";b.className="badge"+(isAdmin?" adm":"");
+  $("masuk").textContent=isAdmin?"Keluar":"Masuk bendahara";
+  render();
+}
+$("masuk").addEventListener("click",function(){
+  if(isAdmin){simpanPin("");isAdmin=false;terapkanPeran();toast("Anda sudah keluar");return}
+  $("pin").value="";$("lerr").textContent="";$("dlogin").showModal();
+});
+$("lbatal").addEventListener("click",function(){$("dlogin").close()});
+$("flogin").addEventListener("submit",function(e){
+  e.preventDefault();
+  var p=$("pin").value;
+  if(!p){$("lerr").textContent="Isi PIN dulu";return}
+  $("lmasuk").disabled=true;$("lerr").textContent="";
+  var lama=pin;pin=p;
+  api("POST","/api/login").then(function(){
+    simpanPin(p);isAdmin=true;$("dlogin").close();terapkanPeran();toast("Masuk sebagai bendahara");
+  }).catch(function(er){
+    pin=lama;$("lerr").textContent=er.status===401?"PIN salah":"Gagal masuk, coba lagi";
+  }).then(function(){$("lmasuk").disabled=false});
+});
+if(pin){api("POST","/api/login").then(function(){isAdmin=true;terapkanPeran()}).catch(function(er){if(er.status===401)simpanPin("")})}
+
+/* ---------- Util ---------- */
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},2800)}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmtTgl(s){var p=s.split("-");return +p[2]+" "+BLN[+p[1]-1].slice(0,3)+" "+p[0]}
+function filt(){return all.filter(function(t){return pilih==="semua"||t.tgl.slice(0,7)===pilih})}
+function tot(a){var i=0,o=0;a.forEach(function(t){if(t.jenis==="masuk")i+=t.jumlah;else o+=t.jumlah});return {i:i,o:o}}
+function perTeks(){var s=$("bulan").selectedOptions[0];return pilih==="semua"||!s?"Semua waktu":s.textContent}
+function desc(a,b){return a.tgl<b.tgl?1:a.tgl>b.tgl?-1:(b.ts||0)-(a.ts||0)}
+
+function isiKat(){
+  var j=document.querySelector('input[name=jenis]:checked').value;
+  var s=$("kat");s.textContent="";
+  KAT[j].forEach(function(k){var o=document.createElement("option");o.textContent=k;s.appendChild(o)});
+}
+document.querySelectorAll('input[name=jenis]').forEach(function(r){r.addEventListener("change",isiKat)});
+isiKat();
+
+function bulanKeys(){
+  var set={};
+  for(var m=0;m<14;m++){var y=2026+Math.floor((10+m)/12),mo=(10+m)%12+1;set[y+"-"+String(mo).padStart(2,"0")]=1}
+  all.forEach(function(t){set[t.tgl.slice(0,7)]=1});
+  return Object.keys(set).sort();
+}
+function isiBulan(){
+  var keys=bulanKeys(),set={};keys.forEach(function(k){set[k]=1});
+  var s=$("bulan");s.textContent="";
+  var o=document.createElement("option");o.value="semua";o.textContent="Semua waktu";s.appendChild(o);
+  keys.forEach(function(k){var p=k.split("-");var o=document.createElement("option");o.value=k;o.textContent=BLN[+p[1]-1]+" "+p[0];s.appendChild(o)});
+  if(pilih!=="semua"&&!set[pilih])pilih="semua";
+  s.value=pilih;
+}
+$("bulan").addEventListener("change",function(e){pilih=e.target.value;render()});
+
+/* ---------- Tampilan ---------- */
+function render(){
+  var a=tot(all);
+  $("saldo").textContent=rp(a.i-a.o);
+  var f=filt(),ft=tot(f),cat={};
+  f.forEach(function(t){var k=(t.jenis==="masuk"?"+ ":"− ")+t.kat;cat[k]=(cat[k]||0)+t.jumlah});
+  $("tin").textContent=rp(ft.i);$("tout").textContent=rp(ft.o);
+  $("periode").textContent=pilih==="semua"?"Menampilkan seluruh transaksi":"Menampilkan "+perTeks();
+
+  var keys=bulanKeys(),carry=0;
+  all.forEach(function(t){if(t.tgl.slice(0,7)<keys[0])carry+=t.jenis==="masuk"?t.jumlah:-t.jumlah});
+  var rk=$("rekap");rk.textContent="";
+  keys.forEach(function(k){
+    var i=0,o=0;
+    all.forEach(function(t){if(t.tgl.slice(0,7)===k){if(t.jenis==="masuk")i+=t.jumlah;else o+=t.jumlah}});
+    carry+=i-o;
+    var p=k.split("-");
+    var b=document.createElement("button");b.type="button";b.className="rk"+(k===pilih?" on":"")+((i||o)?"":" nol");
+    var l=document.createElement("span");l.className="rn";l.textContent=BLN[+p[1]-1]+" "+p[0];
+    var sm=document.createElement("small");sm.textContent=(i||o)?("Masuk "+rp(i)+" · Keluar "+rp(o)):"Belum ada transaksi";
+    l.appendChild(sm);
+    var rs=document.createElement("span");rs.className="rs";rs.textContent=rp(carry);
+    var s2=document.createElement("small");s2.textContent="saldo akhir";rs.appendChild(s2);
+    b.appendChild(l);b.appendChild(rs);
+    b.addEventListener("click",function(){pilih=(pilih===k?"semua":k);isiBulan();render()});
+    rk.appendChild(b);
+  });
+
+  var c=$("cats");c.textContent="";
+  var ks=Object.keys(cat);
+  if(!ks.length){var e=document.createElement("div");e.className="cat";e.textContent="Belum ada data";c.appendChild(e)}
+  ks.sort().forEach(function(k){
+    var d=document.createElement("div");d.className="cat";
+    var s=document.createElement("span");s.textContent=k;
+    var b=document.createElement("b");b.textContent=rp(cat[k]);
+    d.appendChild(s);d.appendChild(b);c.appendChild(d);
+  });
+
+  var l=$("list");l.textContent="";
+  if(!f.length){var e2=document.createElement("div");e2.className="empty";e2.textContent=loaded?(isAdmin?"Belum ada transaksi. Tekan “+ Transaksi” untuk mencatat.":"Belum ada transaksi."):"Memuat…";l.appendChild(e2);return}
+  f.sort(desc);
+  f.forEach(function(t){
+    var r=document.createElement("div");r.className="tx";
+    var m=document.createElement("div");m.className="m";
+    var k=document.createElement("div");k.className="k";k.textContent=t.ket||t.kat;
+    var d=document.createElement("div");d.className="d";d.textContent=fmtTgl(t.tgl)+" · "+t.kat;
+    m.appendChild(k);m.appendChild(d);
+    var am=document.createElement("div");am.className="amt "+(t.jenis==="masuk"?"in":"out");
+    am.textContent=(t.jenis==="masuk"?"+":"−")+rp(t.jumlah);
+    var x=document.createElement("button");x.className="del";x.textContent="✕";x.setAttribute("aria-label","Hapus");
+    x.addEventListener("click",function(){hapus(t,x)});
+    r.appendChild(m);r.appendChild(am);if(isAdmin)r.appendChild(x);l.appendChild(r);
+  });
+}
+
+/* ---------- Tambah / hapus ---------- */
+$("jml").addEventListener("input",function(e){
+  var el=e.target,pos=el.selectionStart||0;
+  var before=el.value.slice(0,pos).replace(/\D/g,"").length;
+  var d=el.value.replace(/\D/g,"").replace(/^0+(?=\d)/,"");
+  el.value=d?new Intl.NumberFormat("id-ID").format(Number(d)):"";
+  var n=0,np=el.value.length;
+  if(before===0)np=0;else for(var i=0;i<el.value.length;i++){if(/\d/.test(el.value[i]))n++;if(n===before){np=i+1;break}}
+  try{el.setSelectionRange(np,np)}catch(x){}
+});
+var armed=null;
+function hapus(t,btn){
+  if(armed!==t.id){armed=t.id;btn.textContent="Hapus?";btn.style.color="var(--out)";setTimeout(function(){if(armed===t.id){armed=null;btn.textContent="✕";btn.style.color=""}},3000);return}
+  armed=null;
+  api("DELETE","/api/tx?id="+encodeURIComponent(t.id)).then(function(){toast("Transaksi dihapus");return muat()}).catch(function(er){if(er.status===401)sesiHabis();else toast("Gagal menghapus")});
+}
+$("tambah").addEventListener("click",function(){
+  if(!isAdmin)return;
+  $("frm").reset();$("frm").tgl.value=today();isiKat();$("err").textContent="";$("dlg").showModal();
+});
+$("batal").addEventListener("click",function(){$("dlg").close()});
+$("frm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var f=e.target;
+  var jml=Number(f.jumlah.value.replace(/\D/g,""));
+  if(!(jml>0)){$("err").textContent="Jumlah harus lebih dari 0";return}
+  var data={jenis:f.jenis.value,tgl:f.tgl.value,jumlah:jml,kat:f.kat.value,ket:f.ket.value.trim()};
+  $("simpan").disabled=true;
+  api("POST","/api/tx",data).then(function(){$("dlg").close();toast("Tersimpan");return muat()}).catch(function(er){
+    if(er.status===401){$("dlg").close();sesiHabis()}else $("err").textContent="Gagal menyimpan, coba lagi.";
+  }).then(function(){$("simpan").disabled=false});
+});
+
+$("salin").addEventListener("click",function(){
+  var f=filt(),t=tot(f),a=tot(all);
+  f.sort(function(x,y){return x.tgl<y.tgl?-1:1});
+  var L=["*LAPORAN KAS RT 03*",perTeks(),"","Pemasukan: "+rp(t.i),"Pengeluaran: "+rp(t.o),"*Saldo kas: "+rp(a.i-a.o)+"*",""];
+  f.forEach(function(x){L.push(fmtTgl(x.tgl)+" "+(x.jenis==="masuk"?"+":"-")+rp(x.jumlah)+" "+(x.ket||x.kat))});
+  try{navigator.clipboard.writeText(L.join("\n")).then(function(){toast("Laporan disalin, tempel ke WhatsApp")},function(){toast("Gagal menyalin")})}catch(x){toast("Gagal menyalin")}
+});
+
+/* ---------- Reset (2 tahap) ---------- */
+var rst=1;
+function langkah(n){
+  rst=n;
+  $("rjudul").textContent=n===1?"Reset saldo? (1 dari 2)":"Konfirmasi terakhir (2 dari 2)";
+  $("rteks").textContent=n===1?"Semua "+all.length+" transaksi akan dihapus permanen dan saldo kembali Rp 0. Tindakan ini tidak bisa dibatalkan. Sebaiknya bagikan gambar dashboard dulu untuk arsip. Anda yakin?":"Ketik RESET untuk menghapus semua transaksi.";
+  $("rinput").style.display=n===2?"":"none";$("rinput").value="";
+  $("rlanjut").textContent=n===1?"Ya, lanjut":"Hapus semua";
+  $("rerr").textContent="";$("rlanjut").disabled=false;
+}
+$("frst").addEventListener("submit",function(e){e.preventDefault()});
+$("reset").addEventListener("click",function(){
+  if(!isAdmin)return;
+  if(!all.length){toast("Belum ada transaksi untuk direset");return}
+  langkah(1);$("dreset").showModal();
+});
+$("rbatal").addEventListener("click",function(){$("dreset").close()});
+$("rlanjut").addEventListener("click",function(){
+  if(rst===1){langkah(2);return}
+  if($("rinput").value.trim().toUpperCase()!=="RESET"){$("rerr").textContent="Ketik kata RESET dengan benar";return}
+  $("rlanjut").disabled=true;$("rerr").textContent="Menghapus…";
+  api("POST","/api/reset").then(function(){$("dreset").close();toast("Saldo sudah direset");return muat()}).catch(function(er){
+    if(er.status===401){$("dreset").close();sesiHabis()}else{$("rerr").textContent="Gagal, coba lagi.";$("rlanjut").disabled=false}
+  });
+});
+
+/* ---------- Gambar dashboard untuk dibagikan ---------- */
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function pot(c,s,max){if(c.measureText(s).width<=max)return s;while(s.length>1&&c.measureText(s+"…").width>max)s=s.slice(0,-1);return s+"…"}
+function gambarDraw(c){
+  var W=GW,P=36,cw=W-2*P,F="system-ui,-apple-system,Segoe UI,sans-serif";
+  var INK="#eceee9",MUTE="#98a39c",CARD="#1d2321",LINE="#2e3633",ACC="#52c98a",ACCINK="#0f1a14",IN="#52c98a",OUT="#ee7d69";
+  var f=filt().sort(desc),t=tot(f),a=tot(all),show=f.slice(0,20),y=P;
+  c.textBaseline="alphabetic";c.textAlign="left";
+  c.fillStyle=INK;c.font="700 34px "+F;c.fillText("Kas RT 03",P,y+34);
+  c.fillStyle=MUTE;c.font="400 17px "+F;c.fillText("Transparansi keuangan warga",P,y+64);
+  y+=92;
+  c.fillStyle=ACC;rrect(c,P,y,cw,172,24);c.fill();
+  c.fillStyle=ACCINK;c.globalAlpha=.8;c.font="400 16px "+F;c.fillText("Saldo kas saat ini",P+24,y+38);c.globalAlpha=1;
+  c.font="700 44px "+F;c.fillText(rp(a.i-a.o),P+24,y+88);
+  var bw=(cw-48-14)/2;
+  [["Pemasukan",t.i],["Pengeluaran",t.o]].forEach(function(b,i){
+    var bx=P+24+i*(bw+14);
+    c.fillStyle="rgba(255,255,255,.24)";rrect(c,bx,y+106,bw,50,14);c.fill();
+    c.fillStyle=ACCINK;c.font="400 13px "+F;c.fillText(b[0],bx+14,y+126);
+    c.font="700 17px "+F;c.fillText(rp(b[1]),bx+14,y+147);
+  });
+  y+=172+30;
+  c.fillStyle=MUTE;c.font="400 16px "+F;c.fillText(pilih==="semua"?"Menampilkan seluruh transaksi":"Menampilkan "+perTeks(),P,y+16);y+=44;
+  c.fillStyle=MUTE;c.font="700 14px "+F;c.fillText("REKAP PER BULAN (NOV 2026 – DES 2027)",P,y+14);y+=30;
+  var keys=bulanKeys(),n=keys.length,RH=64,carry=0;
+  all.forEach(function(x){if(x.tgl.slice(0,7)<keys[0])carry+=x.jenis==="masuk"?x.jumlah:-x.jumlah});
+  c.save();rrect(c,P,y,cw,RH*n,16);c.clip();
+  c.fillStyle=CARD;c.fillRect(P,y,cw,RH*n);
+  keys.forEach(function(k,i){
+    var yy=y+i*RH,ii=0,oo=0,p=k.split("-");
+    all.forEach(function(x){if(x.tgl.slice(0,7)===k){if(x.jenis==="masuk")ii+=x.jumlah;else oo+=x.jumlah}});
+    carry+=ii-oo;
+    if(k===pilih){c.fillStyle="rgba(82,201,138,.16)";c.fillRect(P,yy,cw,RH)}
+    if(i>0){c.fillStyle=LINE;c.fillRect(P,yy,cw,1)}
+    var empty=!(ii||oo);
+    c.textAlign="left";c.fillStyle=empty?MUTE:INK;c.font="600 18px "+F;c.fillText(BLN[+p[1]-1]+" "+p[0],P+18,yy+28);
+    c.fillStyle=MUTE;c.font="400 13px "+F;c.fillText(empty?"Belum ada transaksi":"Masuk "+rp(ii)+" · Keluar "+rp(oo),P+18,yy+48);
+    c.textAlign="right";c.fillStyle=INK;c.font="700 18px "+F;c.fillText(rp(carry),W-P-18,yy+28);
+    c.fillStyle=MUTE;c.font="400 13px "+F;c.fillText("saldo akhir",W-P-18,yy+48);
+  });
+  c.restore();c.textAlign="left";
+  y+=RH*n+30;
+  c.fillStyle=MUTE;c.font="700 14px "+F;c.fillText("RIWAYAT TRANSAKSI",P,y+14);y+=30;
+  var TH=62,rows=show.length||1;
+  c.save();rrect(c,P,y,cw,TH*rows,16);c.clip();
+  c.fillStyle=CARD;c.fillRect(P,y,cw,TH*rows);
+  if(!show.length){c.fillStyle=MUTE;c.font="400 16px "+F;c.textAlign="center";c.fillText("Belum ada transaksi",W/2,y+36);c.textAlign="left"}
+  show.forEach(function(x,i){
+    var yy=y+i*TH;
+    if(i>0){c.fillStyle=LINE;c.fillRect(P,yy,cw,1)}
+    c.textAlign="right";c.font="700 17px "+F;c.fillStyle=x.jenis==="masuk"?IN:OUT;
+    var at=(x.jenis==="masuk"?"+":"−")+rp(x.jumlah);c.fillText(at,W-P-18,yy+34);
+    var aw=c.measureText(at).width;
+    c.textAlign="left";c.fillStyle=INK;c.font="600 17px "+F;c.fillText(pot(c,x.ket||x.kat,cw-aw-60),P+18,yy+27);
+    c.fillStyle=MUTE;c.font="400 13px "+F;c.fillText(fmtTgl(x.tgl)+" · "+x.kat,P+18,yy+47);
+  });
+  c.restore();c.textAlign="left";
+  y+=TH*rows;
+  if(f.length>show.length){c.fillStyle=MUTE;c.font="400 14px "+F;c.fillText("+ "+(f.length-show.length)+" transaksi lainnya",P,y+26);y+=34}
+  c.fillStyle=MUTE;c.font="400 12px "+F;c.fillText("Kas RT 03 · diperbarui "+fmtTgl(today()),P,y+36);y+=60;
+  return y;
+}
+$("gbr").addEventListener("click",function(){
+  var H=gambarDraw(document.createElement("canvas").getContext("2d"));
+  var cv=document.createElement("canvas");cv.width=GW*2;cv.height=H*2;
+  var c=cv.getContext("2d");c.scale(2,2);c.fillStyle="#141816";c.fillRect(0,0,GW,H);gambarDraw(c);
+  cv.toBlob(function(b){
+    if(!b){toast("Gagal membuat gambar");return}
+    var nama="Kas-RT-03-"+(pilih==="semua"?"semua":pilih)+".png";
+    var file;try{file=new File([b],nama,{type:"image/png"})}catch(e){file=null}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+      navigator.share({files:[file],title:"Kas RT 03"}).catch(function(){});
+    }else{
+      var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nama;
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+      toast("Gambar diunduh. Kirim dari galeri/unduhan ke WhatsApp");
+    }
+  },"image/png");
+});
+
+isiBulan();terapkanPeran();muat();
+})();
+</script>
+</body>
+</html>
